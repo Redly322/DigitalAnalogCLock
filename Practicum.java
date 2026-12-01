@@ -70,18 +70,25 @@ public class Practicum {
                 || (!isOnCrosswalk && !isVehicleApproaching && isSafePlace)) {
             System.out.println("Вы можете перейти дорогу!");
             System.out.println("Сколько полос движения на дороге?");
-            int linesCount = scanner.nextInt();
-            if (linesCount < 2) {
-                // Меньше двух полос: смотрим в обе стороны и только потом шагаем.
-                System.out.println("Посмотрите в обе стороны и переходите.");
-            } else {
-                // Правило 3: первая половина дороги — взгляд налево, вторая — направо.
-                int halfWay = linesCount / 2;
-                for (int line = 1; line <= linesCount; line++) {
-                    if (line <= halfWay) {
-                        System.out.println("Посмотрите налево и переходите.");
+            // Число читаем строкой: nextInt() падает с NoSuchElementException,
+            // если вопрос задан, а числа во вводе уже нет.
+            if (scanner.hasNextLine()) {
+                String linesCountInput = scanner.nextLine().trim();
+                if (!linesCountInput.isEmpty()) {
+                    int linesCount = Integer.parseInt(linesCountInput);
+                    if (linesCount < 2) {
+                        // Меньше двух полос: смотрим в обе стороны и только потом шагаем.
+                        System.out.println("Посмотрите в обе стороны и переходите.");
                     } else {
-                        System.out.println("Посмотрите направо и переходите.");
+                        // Правило 3: первая половина дороги — взгляд налево, вторая — направо.
+                        int halfWay = linesCount / 2;
+                        for (int line = 1; line <= linesCount; line++) {
+                            if (line <= halfWay) {
+                                System.out.println("Посмотрите налево и переходите.");
+                            } else {
+                                System.out.println("Посмотрите направо и переходите.");
+                            }
+                        }
                     }
                 }
             }
